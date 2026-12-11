@@ -1,146 +1,46 @@
 <!DOCTYPE html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <script>
+      (function () {
+        try {
+          var desc = Object.getOwnPropertyDescriptor(window, 'fetch');
+          if (desc && desc.get && !desc.set && desc.configurable) {
+            var origGet = desc.get;
+            Object.defineProperty(window, 'fetch', {
+              configurable: true,
+              enumerable: desc.enumerable,
+              get: function () {
+                return origGet.call(window);
+              },
+              set: function () {},
+            });
+          }
+        } catch (e) {}
+      })();
+    </script>
     <title>Personal Finance Tracker</title>
-    <link rel="shortcut icon" href="title.png" type="image/x-icon">
-    <link rel="stylesheet" href="style.css">
-</head>
-
-<body>
-    <!-- Navbar -->
-    <div class="navbar">
-        <div class="nav-title">Personal Finance Tracker</div>
-        <div class="menu-icon" onclick="toggleMenu()">☰</div>
-        <ul class="nav-menu" id="navMenu">
-            <li><a href="#" onclick="showPage('home')">Home</a></li>
-            <li><a href="#" onclick="showPage('summary')">Summary</a></li>
-            <li><a href="#" onclick="showPage('budget')">Budget</a></li>
-            <li><a href="#" onclick="showPage('history')">History</a></li>
-            <li><a href="#" onclick="showPage('profile')">Profile</a></li>
-            <li><a href="#" onclick="logout()">Logout</a></li>
-        </ul>
-    </div>
-
-    <div class="container">
-        <!-- Home Page -->
-        <div id="home" class="page">
-            <form id="finance-form">
-                <label for="amount">Amount:</label>
-                <input type="number" id="amount" required><br>
-
-                <label for="category">Category:</label>
-                <input type="text" id="category" required><br>
-
-                <label for="type">Type:</label>
-                <select id="type">
-                    <option value="Choose">Choose a option</option>
-                    <option value="income">Income</option>
-                    <option value="expense">Expense</option>
-                </select><br>
-
-                <button type="submit">Add Transaction</button>
-            </form>
-
-            <h2>Recent Transactions (Last 5)</h2>
-            <ul id="recent-transactions"></ul>
-        </div>
-
-        <!-- Summary Page -->
-        <div id="summary" class="page" style="display: none;">
-            <div class="summary">
-                <h2>Financial Overview</h2>
-                <p><strong>Total Income:</strong> <span id="total-income">0</span></p>
-                <p><strong>Total Expenses:</strong> <span id="total-expenses">0</span></p>
-                <p><strong>Balance:</strong> <span id="balance">0</span></p>
-                <p><strong>Budget:</strong> <span id="summary-budget">0</span><br><br> <button
-                        onclick="showPage('budget')">View
-                        Budget</button></p>
-            </div>
-        </div>
-
-
-        <!-- Budget Page -->
-        <div id="budget" class="page" style="display: none;">
-            <h2>Budget Planning</h2>
-            <form id="budget-form">
-
-                <!-- Amount Input for Budget -->
-                <label for="budget-amount">Amount:</label>
-                <input type="number" id="budget-amount" required><br>
-
-                <!-- Category Input for Budget -->
-                <label for="budget-days">Budget Duration:</label>
-                <select id="budget-days">
-                    <option value="7">7 Days</option>
-                    <option value="15">15 Days</option>
-                    <option value="monthly">Monthly</option>
-                    <option value="yearly">Yearly</option>
-                    <option value="customDays">Custom Days</option>
-                </select><br>
-
-                <div id="custom-days-input" style="display: none;">
-                    <label for="custom-days-count">Enter number of days:</label>
-                    <input type="number" id="custom-days-count" min="1" placeholder="e.g. 10">
-                </div><br>
-
-
-                <button type="submit">Set Budget</button>
-            </form>
-
-            <!-- Display the budget box after setting the budget -->
-            <div id="budget-box" class="budget-box" style="display: none;">
-                <h3>Your Budget</h3>
-                <p><strong>Amount Set: </strong><span id="display-budget-amount"></span></p>
-
-                <!-- Buttons for Add Budget and Create New Budget -->
-                <button onclick="addBudget()">Add Budget</button>
-                <button onclick="createNewBudget()">Create New Budget</button>
-            </div>
-            <div class="expense-list">
-                <h3>Expense List</h3>
-                <ul id="budget-expense-list"></ul>
-            </div>
-        </div>
-
-        <!-- Transaction History Page -->
-        <div id="history" class="page" style="display: none;">
-            <h2>Transaction History</h2>
-
-            <select id="history-filter" onchange="updateHistory()">
-                <option value="all">All Time</option>
-                <option value="last7">Last 7 Days</option>
-                <option value="thisMonth">This Month</option>
-                <option value="lastMonth">Last Month</option>
-                <option value="thisYear">This Year</option>
-                <option value="lastYear">Last Year</option>
-            </select>
-
-            <ul id="transaction-list"></ul>
-        </div>
-
-        <!-- Profile Page -->
-        <div id="profile" class="page" style="display: none;">
-            <h2>User Profile</h2>
-            <p>Coming soon...</p>
-        </div>
-    </div>
-
-    <!-- Logout Confirmation Modal -->
-    <div id="logout-modal" class="modal">
-        <div class="modal-content">
-            <h2>Confirm Logout</h2>
-            <p>Are you sure you want to log out?</p>
-            <div class="modal-buttons">
-                <button class="btn cancel" onclick="closeModal()">Cancel</button>
-                <button class="btn confirm" onclick="confirmLogout()">Logout</button>
-            </div>
-        </div>
-    </div>
-
-    <script src="script.js"></script>
-</body>
-
+    <meta
+      name="description"
+      content="Personal Finance Tracker web application for managing income, expenses, budgets, and transaction history."
+    />
+    <meta property="og:title" content="Personal Finance Tracker" />
+    <meta
+      property="og:description"
+      content="Personal Finance Tracker web application for managing income, expenses, budgets, and transaction history."
+    />
+    <link rel="shortcut icon" href="/title.png" type="image/x-icon" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#F7F8FA] text-slate-900 dark:bg-[#0B1120] dark:text-slate-100 antialiased selection:bg-teal-600/20 selection:text-teal-700 dark:selection:text-teal-300">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
