@@ -16,7 +16,13 @@ import { RecurringView } from './components/RecurringView';
 import { ReportPrintModal } from './components/ReportPrintModal';
 import { TransactionModal } from './components/TransactionModal';
 import { TransactionsView } from './components/TransactionsView';
-import { auth, db, handleFirestoreError, OperationType } from './lib/firebase';
+import {
+  auth,
+  db,
+  handleFirestoreError,
+  isFirebaseConfigured,
+  OperationType,
+} from './lib/firebase';
 import { getTodayIso } from './lib/format';
 import {
   contributeToGoal,
@@ -135,6 +141,12 @@ export default function App() {
   }, [theme]);
 
   useEffect(() => {
+    if (!isFirebaseConfigured) {
+      setAuthReady(true);
+      setDataLoading(false);
+      return;
+    }
+
     const unsubscribe = onAuthStateChanged(auth, async (nextUser) => {
       setUser(nextUser);
       setAuthReady(true);
@@ -487,6 +499,21 @@ export default function App() {
       pushToast(getReadableError(err, 'Unable to sign out.'), 'error');
     }
   };
+
+  if (!isFirebaseConfigured) {
+    return (
+      <div className="min-h-screen flex items-center justify-center p-6 bg-[#F7F8FA] dark:bg-[#0B1120]">
+        <div className="w-full max-w-lg rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-7 sm:p-8 space-y-4">
+          <h1 className="text-xl font-semibold text-slate-900 dark:text-slate-100">
+            Firebase configuration required
+          </h1>
+          <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Set your <code className="font-mono text-xs">VITE_FIREBASE_*</code> environment variables in Netlify or Vercel (see <code className="font-mono text-xs">.env.example</code>) and redeploy to connect your Firebase project.
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   if (!authReady) {
     return (

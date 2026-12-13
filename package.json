@@ -3,10 +3,14 @@
   "version": "1.0.0",
   "description": "Personal Finance Tracker web application for managing income, expenses, budgets, and transaction history.",
   "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
     "start": "vite preview --port=3000 --host=0.0.0.0",
     "build": "vite build",
+    "preview": "vite preview --port=3000 --host=0.0.0.0",
     "lint": "tsc --noEmit && eslint firestore.rules"
   },
   "dependencies": {
